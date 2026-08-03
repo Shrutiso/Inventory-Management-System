@@ -1,63 +1,153 @@
 # Inventory Management System
 
-A Java Swing desktop application for managing product inventory with SQLite database persistence.
+## Overview
+
+Inventory Management System is a Java Swing desktop application developed to manage inventory efficiently through a simple graphical user interface.
+
+The application allows users to perform product management operations, track inventory stock, and store product information permanently using SQL.
+
+---
 
 ## Features
 
-- **Product Management** - Add, Search, Update, Delete products with full input validation
-- **Stock Tracking** - Stock In / Stock Out with quantity checks
-- **SQL Reporting** - Total Products, Inventory Value, Low Stock, Out of Stock, Highest Quantity
-- **Persistent Storage** - All data stored in SQLite database (no server needed)
-- **Professional UI** - Clean layout with proper spacing, fonts, and color coding
+### Product Management
+- Add Product
+- Search Product
+- Update Product
+- Delete Product
 
-## Prerequisites
+### Stock Tracking
+- Increase Stock
+- Decrease Stock
+- Prevent Negative Stock
+- Real-time Quantity Updates
 
-1. **Java JDK 8+** installed
-2. **SQLite JDBC** JAR file in the `lib/` directory (already included)
+### SQL Integration
+- Permanent Database Storage
+- Load Products Automatically
+- CRUD Operations using JDBC
+- SQL Reporting
 
-> **No database server installation needed!** SQLite stores data in a local file (`inventory.db`) that is automatically created on first run.
+### Validation
+- Unique Product ID
+- Product Name Validation
+- Quantity Validation
+- Price Validation
+- User-friendly Error Messages
+
+### User Interface
+- Simple Java Swing GUI
+- Product Table
+- Easy Navigation
+- Clean Layout
+
+---
+
+## Technologies Used
+
+- Java
+- Java Swing
+- JDBC
+- MySQL
+- Object-Oriented Programming (OOP)
+
+---
 
 ## Project Structure
 
 ```
-Inventory_Management_system/
-|-- Main.java                  (Entry point)
-|-- model/
-|   +-- Product.java           (Product data model)
-|-- database/
-|   +-- DatabaseManager.java   (JDBC database operations)
-|-- service/
-|   +-- InventoryService.java  (Business logic layer)
-|-- gui/
-|   |-- InventoryGUI.java      (Main application window)
-|   +-- ReportsDialog.java     (Reports window)
-|-- lib/
-|   +-- sqlite-jdbc-*.jar      (SQLite JDBC driver)
-+-- README.md
+Inventory_Management_System/
+│
+├── Main.java
+├── Product.java
+├── InventoryService.java
+├── InventoryGUI.java
+├── DatabaseConnection.java
+├── run.bat
+└── README.md
 ```
 
-## How to Compile
+---
 
-```bash
-javac -encoding UTF-8 -cp "lib/*" model/Product.java database/DatabaseManager.java service/InventoryService.java gui/ReportsDialog.java gui/InventoryGUI.java Main.java
+## Requirements
+
+- Java JDK 17 or later
+- MySQL Server
+- MySQL JDBC Driver
+
+---
+
+## Database
+
+Create the required database and products table before running the application.
+
+Example:
+
+```sql
+CREATE DATABASE inventory_db;
+
+USE inventory_db;
+
+CREATE TABLE products(
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    quantity INT,
+    price DOUBLE
+);
 ```
+
+---
 
 ## How to Run
 
-```bash
-java -cp ".;lib/*" Main
+### Method 1 (Recommended)
+
+Run the application using the provided batch file:
+
+```text
+cmd /c run.bat
 ```
 
-> **Note**: On Linux/macOS, use `:` instead of `;` as the classpath separator:
-> ```bash
-> java -cp ".:lib/*" Main
-> ```
+---
 
-## Validation Rules
+### Method 2
 
-| Field        | Rule                              |
-|--------------|-----------------------------------|
-| Product ID   | Must be a unique integer          |
-| Product Name | Alphabets and spaces only         |
-| Quantity     | Must be 0 or greater              |
-| Price        | Must be greater than 0            |
+Compile manually:
+
+```bash
+javac *.java
+```
+
+Run:
+
+```bash
+java Main
+```
+
+---
+
+## Functionalities
+
+- Add new products
+- Search products by Product ID
+- Update product details
+- Delete products
+- Manage stock quantity
+- Display inventory in table format
+- Store data permanently using SQL
+- Generate inventory reports
+
+---
+
+## Future Improvements
+
+- Product Categories
+- Export Reports
+- Dashboard Analytics
+- Barcode Support
+
+---
+
+## Author
+
+Shruti Somvanshi
